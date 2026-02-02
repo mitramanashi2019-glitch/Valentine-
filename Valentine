@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Valentine Surprise 💕</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffc0d9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .card {
+      background: #fff;
+      padding: 40px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d88;
+      font-size: 24px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #noBtn {
+      background-color: #ddd;
+      color: #333;
+      position: absolute;
+    }
+
+    /* Second page */
+    .hidden {
+      display: none;
+    }
+
+    .love-page {
+      text-align: center;
+    }
+
+    .love-page h2 {
+      color: #ff4d88;
+      font-size: 26px;
+    }
+
+    .love-page p {
+      font-size: 18px;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FIRST PAGE -->
+  <div class="card" id="questionPage">
+    <h1>Abesh, will you be my Valentine? 💖</h1>
+    <div class="buttons">
+      <button id="yesBtn" onclick="showLove()">Yes 💕</button>
+      <button id="noBtn">No 🙃</button>
+    </div>
+  </div>
+
+  <!-- SECOND PAGE -->
+  <div class="card hidden" id="lovePage">
+    <div class="love-page">
+      <h2>Yayyy!!! 💘</h2>
+      <p>
+        You just made my heart do a little happy dance.<br>
+        I can’t wait to make this Valentine’s Day special with you 🥰
+      </p>
+      <p>Forever yours 💞</p>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    function moveButton() {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function showLove() {
+      document.getElementById("questionPage").classList.add("hidden");
+      document.getElementById("lovePage").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
